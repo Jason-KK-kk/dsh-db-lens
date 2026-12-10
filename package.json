@@ -1,9 +1,24 @@
 {
-  "name": "@local/dsh-db-lens",
-  "version": "0.2.0",
-  "private": true,
+  "name": "dsh-db-lens",
+  "version": "0.3.0",
   "type": "module",
   "description": "Read-only, limited, audited database lens for DSH agents. SQLite/MySQL/PostgreSQL connections, schema tree, guarded queries, NL-to-SQL with human confirmation, agent tools.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jason-KK-kk/dsh-db-lens.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "database",
+    "sqlite",
+    "mysql",
+    "postgresql",
+    "read-only",
+    "agent-tools",
+    "nl2sql"
+  ],
   "exports": { ".": "./index.js", "./client": "./client.js", "./icon": "./icon.svg" },
   "files": ["index.js", "client.js", "sql-guard.js", "limits.js", "audit.js", "query-worker.js", "nl2sql.js", "agent-tools.js", "drivers.js", "connections.js", "cordis.patch.yml", "icon.svg", "sample.sqlite"],
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "platform": "web", "immediately": true } },

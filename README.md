@@ -2,9 +2,11 @@
 
 > 给 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai) 的 agent 配一个**只读、限量、留痕的查数窗口**——人看得见 schema 与结果、拿得走 CSV、放心把库交给 agent。
 >
-> 当前版本 **v0.2.0**（更新见 [CHANGELOG.md](./CHANGELOG.md)）。
+> 当前版本 **v0.3.0**（更新见 [CHANGELOG.md](./CHANGELOG.md)）。
 
 给 DSH 接数据库的个人与团队。不跟 DBeaver/Navicat 拼 GUI 功能，价值在「与 DSH agent 联动＋安全护栏」。
+
+**English:** A read-only, row-capped, audited database query window for DeepSeek Harness agents (SQLite/MySQL/PostgreSQL): schema tree, sortable result grid, CSV export, and natural-language SQL that runs only after human confirmation.
 
 ## 为什么需要它
 
@@ -43,13 +45,16 @@ agent 查数工具（`db_lens_query` / `db_lens_schema`）走与面板**完全�
 需要本机已装 DSH（`dsh` CLI 可用）。在插件目录执行：
 
 ```bash
+# 方式一：npm（v0.3.0 起发布；命令形态待实测）
+dsh plugin --profile web add dsh-db-lens
+# 方式二：本地源码（已实测）
 dsh plugin --profile web add /path/to/dsh-db-lens
 dsh web --no-open
 ```
 
 浏览器打开 DSH 打印的地址（默认 `http://127.0.0.1:3080`），侧栏点「数据库透镜」。
 
-卸载：`dsh plugin --profile web remove @local/dsh-db-lens`。
+卸载：`dsh plugin --profile web remove dsh-db-lens`（npm 安装）或 `... remove @local/dsh-db-lens`（源码 link）。
 
 > 安装机制为本机实测流程（`dsh plugin add` 自动登记 link 依赖＋bundles）。其他部署形态理论同机制，本项目仅本机实测。
 
@@ -82,7 +87,7 @@ dsh web --no-open
 
 ```bash
 npm install
-node --test "test/*.test.mjs"   # 99 项单测，不烧 token、不依赖活库
+node --test "test/*.test.mjs"   # 120 项单测，不烧 token、不依赖活库
 node scripts/seed-sample.mjs    # 重建内置示例 SQLite
 ```
 
@@ -92,7 +97,9 @@ MySQL/PG 集成验收（可选，需本机 Docker）：起临时容器后 `ROOT_
 
 - 只读：不提供任何写操作入口。
 - 问数 SQL 质量取决于所选模型；复杂多库/多轮查询质量未做广泛验证。
-- 问数超时＝空闲 20s 无响应／总上限 180s（推理模型思考时间不计失败）；窄屏断点与键盘走查未做。
+- 问数超时＝空闲 20s 无响应／总上限 180s（推理模型思考时间不计失败）。
+- 窄屏断点与键盘走查：示例 SQLite 已验；MySQL/PG 网格与窄屏键盘未复演。
+- 面板 HTTP 路由仅本机回环可达、handler 无独立会话校验（浏览器侧由 DSH token 闸挡）；**勿把该端口暴露公网**。
 - 不做：ER 图、慢查询分析、多用户、云同步、连接串云备份。
 
 ## 免责

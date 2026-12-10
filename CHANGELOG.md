@@ -2,7 +2,7 @@
 
 ## v0.3.0（2026-12-01）
 
-- **发布 npm**：包名 `dsh-db-lens`（去 private），为进 DSH 应用内 Discover 的前置；MIT／repository／keywords 补齐。
+- **不发 npm**（用户决定走知乎/小红书传播）：包保持 `private:true` 防误发；MIT／repository／keywords 补齐。Discover 收录因此不做，安装走源码/索引命令。
 - **加固**：词法门 PG `E'…'` 反斜杠／dollar-quoted 转义健壮性；问数严格模式可开关（默认开，只读护栏不可关）；结果网格列头排序／全值弹层键盘可达（a11y）。
 - **补验**：窄屏 390/768/1024、键盘 Tab/Enter/Space、MySQL/PG 下新 UI 复演。
 - **README**：120 单测、英文摘要、npm 安装方式、边界与安全说明（路由仅回环、勿暴露公网）更新。

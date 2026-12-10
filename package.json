@@ -1,6 +1,7 @@
 {
-  "name": "dsh-db-lens",
+  "name": "@local/dsh-db-lens",
   "version": "0.3.0",
+  "private": true,
   "type": "module",
   "description": "Read-only, limited, audited database lens for DSH agents. SQLite/MySQL/PostgreSQL connections, schema tree, guarded queries, NL-to-SQL with human confirmation, agent tools.",
   "license": "MIT",

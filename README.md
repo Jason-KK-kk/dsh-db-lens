@@ -45,16 +45,13 @@ agent 查数工具（`db_lens_query` / `db_lens_schema`）走与面板**完全�
 需要本机已装 DSH（`dsh` CLI 可用）。在插件目录执行：
 
 ```bash
-# 方式一：npm（v0.3.0 起发布；命令形态待实测）
-dsh plugin --profile web add dsh-db-lens
-# 方式二：本地源码（已实测）
 dsh plugin --profile web add /path/to/dsh-db-lens
 dsh web --no-open
 ```
 
 浏览器打开 DSH 打印的地址（默认 `http://127.0.0.1:3080`），侧栏点「数据库透镜」。
 
-卸载：`dsh plugin --profile web remove dsh-db-lens`（npm 安装）或 `... remove @local/dsh-db-lens`（源码 link）。
+卸载：`dsh plugin --profile web remove @local/dsh-db-lens`。
 
 > 安装机制为本机实测流程（`dsh plugin add` 自动登记 link 依赖＋bundles）。其他部署形态理论同机制，本项目仅本机实测。
 
